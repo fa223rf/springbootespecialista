@@ -2,6 +2,7 @@ package pt.example.produtosapi.montadora;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 
 @Configuration
 public class MontadoraConfigration {
@@ -18,6 +19,7 @@ public class MontadoraConfigration {
 	}
 	
 	@Bean
+	@Primary
 	public Motor motorEletrico() {
 		var motor = new Motor();
 		motor.setCavalos(90);
