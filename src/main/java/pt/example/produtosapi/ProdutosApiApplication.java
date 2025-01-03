@@ -13,6 +13,7 @@ public class ProdutosApiApplication {
 		SpringApplicationBuilder builder = new SpringApplicationBuilder(ProdutosApiApplication.class);
 		builder.bannerMode(Mode.OFF);
 		builder.profiles("prod", "release");
+//		builder.lazyInitialization(true);
 		builder.run(args);
 		
 		ConfigurableApplicationContext applicationContext = builder.context();

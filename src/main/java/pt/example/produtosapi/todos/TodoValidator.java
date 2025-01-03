@@ -1,7 +1,9 @@
 package pt.example.produtosapi.todos;
 
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
+@Lazy
 @Component
 public class TodoValidator {
 
