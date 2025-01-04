@@ -5,6 +5,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
 
+import pt.example.produtosapi.todos.TodoValidator;
+
 @SpringBootApplication
 public class ProdutosApiApplication {
 
@@ -20,6 +22,8 @@ public class ProdutosApiApplication {
 //		var z = applicationContext.getBean("produtosRep");
 		String na = applicationContext.getEnvironment().getProperty("spring.application.name");
 		System.out.println("nome da aplicacao: "+ na);
+		TodoValidator valor = applicationContext.getBean(TodoValidator.class);
+		valor.imprimirDescricao();
 	}
 
 }
