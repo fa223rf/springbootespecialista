@@ -36,6 +36,6 @@ public class Autor {
 	@Column(name = "nacionalidade", length = 50, nullable = false)
 	private String nacionalidade;
 	
-	@OneToMany(mappedBy = "autor")
-	private Set<Livro> livros;
+//	@OneToMany(mappedBy = "autor")
+//	private Set<Livro> livros;
 }
