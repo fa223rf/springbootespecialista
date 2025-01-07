@@ -10,6 +10,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
 import pt.example.produtosapi.model.Autor;
 import pt.example.produtosapi.model.GeneroLivro;
@@ -74,5 +75,13 @@ class AutorRepositoryTest {
 		
 		autorRep.save(a);
 		//livroRep.saveAll(a.getLivros());
+	}
+	
+	@Test
+	void buscarLivrosDoAutor() {
+		Autor a = autorRep.findById(UUID.fromString("ce6c9dbf-b1d3-4a58-8ba3-f3ae5ebef1dd")).get();
+		List<Livro> livros = livroRep.findByAutor(a);
+		a.setLivros(livros);
+		a.getLivros().forEach(System.out::println);
 	}
 }

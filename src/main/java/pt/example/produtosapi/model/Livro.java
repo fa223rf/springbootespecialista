@@ -48,4 +48,11 @@ public class Livro {
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "id_autor", nullable = false)
 	private Autor autor;
+
+	@Override
+	public String toString() {
+		return "Livro [id=" + id + ", isbn=" + isbn + ", titulo=" + titulo + ", dataPublicacao=" + dataPublicacao
+				+ ", genero=" + genero + ", preco=" + preco + "]";
+	}
+		
 }
