@@ -2,6 +2,8 @@ package pt.example.produtosapi.repository;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
@@ -71,4 +73,21 @@ class LivroRepositoryTest {
 		System.out.println(livro.getAutor().getNome()); //usar o @Transactional para evitar LazyInitializationException, tem select no Autor
 	}
 
+	@Test
+	void buscarPeloTitulo() {
+		List<Livro> livros = livroRep.findByTitulo("Java7");
+		livros.forEach(System.out::println);
+	}
+	
+	@Test
+	void buscarPeloIsbn() {
+		Optional<Livro> livro = livroRep.findByIsbn("560-77-4445-55");
+		livro.ifPresent(System.out::println);
+	}
+	
+	@Test
+	void buscarPeloTituloEPreco() {
+		List<Livro> livros = livroRep.findByTituloAndPreco("Java6", BigDecimal.valueOf(12.5));
+		livros.forEach(System.out::println);
+	}
 }
