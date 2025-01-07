@@ -1,9 +1,10 @@
 package pt.example.produtosapi.model;
 
 import java.time.LocalDate;
-import java.util.Set;
+import java.util.List;
 import java.util.UUID;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -36,6 +37,6 @@ public class Autor {
 	@Column(name = "nacionalidade", length = 50, nullable = false)
 	private String nacionalidade;
 	
-//	@OneToMany(mappedBy = "autor")
-//	private Set<Livro> livros;
+	@OneToMany(mappedBy = "autor", cascade = CascadeType.PERSIST)
+	private List<Livro> livros;
 }

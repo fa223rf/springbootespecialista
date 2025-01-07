@@ -1,6 +1,8 @@
 package pt.example.produtosapi.repository;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -10,12 +12,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import pt.example.produtosapi.model.Autor;
+import pt.example.produtosapi.model.GeneroLivro;
+import pt.example.produtosapi.model.Livro;
 
 @SpringBootTest
 class AutorRepositoryTest {
 
 	@Autowired
 	AutorRepository autorRep;
+	@Autowired
+	LivroRepository livroRep;
 	
 	@Test
 	void salvarAutor() {
@@ -38,5 +44,35 @@ class AutorRepositoryTest {
 		Optional<Autor> a = autorRep.findById(UUID.fromString("b1c95b9d-0850-4f34-93c0-dab1b5118a68"));
 		if (a.isPresent())  
 			System.out.println(a.get());
+	}
+	
+	@Test
+	void gravarAutorComLivrosTest() {
+		Autor a = new Autor();
+		a.setNome("Leonardo Ferreira");
+		a.setNacionalidade("Basileiro");
+		a.setDataNascimento(LocalDate.of(1985, 6, 12));
+		a.setLivros(new ArrayList<>());
+		
+		Livro l1 = new Livro();
+		l1.setIsbn("560-88-4445-53");
+		l1.setDataPublicacao(LocalDate.of(2001, 4, 4));
+		l1.setPreco(BigDecimal.valueOf(11.3));
+		l1.setGenero(GeneroLivro.CIENCIA);
+		l1.setTitulo("Java5");
+		l1.setAutor(a);
+		a.getLivros().add(l1);
+		
+		Livro l2 = new Livro();
+		l2.setIsbn("560-89-5315-53");
+		l2.setDataPublicacao(LocalDate.of(2002, 10, 2));
+		l2.setPreco(BigDecimal.valueOf(12.5));
+		l2.setGenero(GeneroLivro.CIENCIA);
+		l2.setTitulo("Java6");
+		l2.setAutor(a);
+		a.getLivros().add(l2);
+		
+		autorRep.save(a);
+		//livroRep.saveAll(a.getLivros());
 	}
 }
