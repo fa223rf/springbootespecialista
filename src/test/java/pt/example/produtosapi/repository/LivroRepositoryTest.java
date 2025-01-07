@@ -7,6 +7,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
 import pt.example.produtosapi.model.Autor;
 import pt.example.produtosapi.model.GeneroLivro;
@@ -32,6 +33,42 @@ class LivroRepositoryTest {
 		Autor a = autorRep.findById(UUID.fromString("b1c95b9d-0850-4f34-93c0-dab1b5118a68")).orElse(null);
 		l.setAutor(a);
 		livroRep.save(l);
+	}
+
+	@Test
+	void gravarLivroCascadeTest() {
+		Livro l = new Livro();
+		l.setIsbn("560-77-4445-55");
+		l.setDataPublicacao(LocalDate.of(2021, 2, 4));
+		l.setPreco(BigDecimal.valueOf(20.3));
+		l.setGenero(GeneroLivro.CIENCIA);
+		l.setTitulo("Java 11");
+
+		Autor a = new Autor();
+		a.setNome("Ruben");
+		a.setNacionalidade("Basileiro");
+		a.setDataNascimento(LocalDate.of(1982, 10, 2));
+		l.setAutor(a);
+
+		livroRep.save(l);
+	}
+
+	@Test
+	void alterarAutorDoLivroTest() {
+		Livro livroAtualizar = livroRep.findById(UUID.fromString("04ffaa7b-ef36-42bb-8d3c-914fb8b7d425")).get();
+		Autor novoAutor = autorRep.findById(UUID.fromString("b1c95b9d-0850-4f34-93c0-dab1b5118a68")).get();
+		livroAtualizar.setAutor(novoAutor);
+		livroAtualizar.setTitulo("Programacao funcional");
+		livroRep.save(livroAtualizar);
+	}
+	
+	@Test
+	@Transactional
+	void buscarLivroTest() {
+		//com o Lazy apenas seleciona o livro, nao tem Join com o Autor
+		Livro livro = livroRep.findById(UUID.fromString("04ffaa7b-ef36-42bb-8d3c-914fb8b7d425")).get();
+		System.out.println(livro.getTitulo());
+		System.out.println(livro.getAutor().getNome()); //usar o @Transactional para evitar LazyInitializationException, tem select no Autor
 	}
 
 }
