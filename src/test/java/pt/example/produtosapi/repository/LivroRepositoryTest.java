@@ -108,4 +108,9 @@ class LivroRepositoryTest {
 		var livros = livroRep.encontrarPeloGeneroPositional(GeneroLivro.CIENCIA, "L.preco");
 		livros.forEach(System.out::println);
 	}
+	
+	@Test
+	void atualizarLivro() {
+		livroRep.updateDataPublicacao(LocalDate.of(2000, 1, 2));
+	}
 }
