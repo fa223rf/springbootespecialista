@@ -14,13 +14,11 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
 
 @Entity
 @Table(name = "autor", schema = "public")
 @Getter
 @Setter
-@ToString
 public class Autor {
 
 	@Id
@@ -39,4 +37,10 @@ public class Autor {
 	
 	@OneToMany(mappedBy = "autor", cascade = CascadeType.PERSIST)
 	private List<Livro> livros;
+
+	@Override
+	public String toString() {
+		return "Autor [id=" + id + ", nome=" + nome + ", dataNascimento=" + dataNascimento + ", nacionalidade="
+				+ nacionalidade + "]";
+	}
 }

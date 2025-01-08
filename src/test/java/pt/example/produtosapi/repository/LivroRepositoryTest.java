@@ -90,4 +90,22 @@ class LivroRepositoryTest {
 		List<Livro> livros = livroRep.findByTituloAndPreco("Java6", BigDecimal.valueOf(12.5));
 		livros.forEach(System.out::println);
 	}
+
+	@Test
+	void listarAutoresComLivros() {
+		var autores = livroRep.listarAutoresComLivros();
+		autores.forEach(System.out::println);
+	}
+	
+	@Test
+	void listarGeneros() {
+		var generos = livroRep.listarGenerosDeAutoresBrasileiros();
+		generos.forEach(System.out::println);
+	}
+	
+	@Test
+	void encontrarLivrosPeloGenero() {
+		var livros = livroRep.encontrarPeloGeneroPositional(GeneroLivro.CIENCIA, "L.preco");
+		livros.forEach(System.out::println);
+	}
 }
