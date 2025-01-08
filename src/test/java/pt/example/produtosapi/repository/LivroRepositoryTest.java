@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import pt.example.produtosapi.model.Autor;
 import pt.example.produtosapi.model.GeneroLivro;
 import pt.example.produtosapi.model.Livro;
+import pt.example.produtosapi.service.TansacaoService;
 
 @SpringBootTest
 class LivroRepositoryTest {
@@ -23,6 +24,9 @@ class LivroRepositoryTest {
 
 	@Autowired
 	AutorRepository autorRep;
+	
+	@Autowired
+	TansacaoService service;
 	
 	@Test
 	void gravarLivroTest() {
@@ -112,5 +116,10 @@ class LivroRepositoryTest {
 	@Test
 	void atualizarLivro() {
 		livroRep.updateDataPublicacao(LocalDate.of(2000, 1, 2));
+	}
+	
+	@Test
+	void transacaoTest() {
+		service.executar();
 	}
 }
