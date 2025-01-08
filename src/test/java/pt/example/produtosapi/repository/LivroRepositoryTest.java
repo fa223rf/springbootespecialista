@@ -119,7 +119,12 @@ class LivroRepositoryTest {
 	}
 	
 	@Test
-	void transacaoTest() {
+	void transacaoSimples() {
 		service.executar();
+	}
+	
+	@Test
+	void transacaoManaged() {
+		service.atualizarSemSave();
 	}
 }

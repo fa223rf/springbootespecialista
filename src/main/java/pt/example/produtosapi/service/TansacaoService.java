@@ -2,6 +2,7 @@ package pt.example.produtosapi.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,5 +42,13 @@ public class TansacaoService {
 		
 		if ("Ricardo".equals(a.getNome()))
 			throw new RuntimeException("erro"); // ocorre roolback, portanto o insert nao tem efeito
+	}
+	
+	@Transactional
+	public void atualizarSemSave() {
+		var autor = autorRep.findById(UUID.fromString("26c5218c-ce10-4ec6-98b9-ea6f1f36c008")).get();
+		autor.setDataNascimento(LocalDate.of(1983, 9, 27)); // alterar valor
+		autor.setNome("Otavio Nascimento");
+		//autorRep.save(a); não é necessário pq o autor está no estado managed.
 	}
 }
