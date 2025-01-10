@@ -15,3 +15,13 @@ create table livro (
 	id_autor uuid not null references autor(id),
 	constraint chk_genero check(genero in('FICCAO','FANTASIA','MISTERIO','ROMANCE','BIOGRAFIA','CIENCIA'))
 );
+
+alter table autor
+	add data_criacao timestamp,
+	add data_alteracao timestamp,
+	add id_user uuid; -- binary(16)
+
+alter table livro
+	add data_criacao timestamp,
+	add data_alteracao timestamp,
+	add id_user uuid; -- binary(16)

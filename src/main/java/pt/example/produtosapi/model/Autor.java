@@ -1,12 +1,18 @@
 package pt.example.produtosapi.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
+
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -19,6 +25,7 @@ import lombok.Setter;
 @Table(name = "autor", schema = "public")
 @Getter
 @Setter
+@EntityListeners(AuditingEntityListener.class)
 public class Autor {
 
 	@Id
@@ -37,6 +44,17 @@ public class Autor {
 	
 	@OneToMany(mappedBy = "autor", cascade = CascadeType.PERSIST)
 	private List<Livro> livros;
+	
+	@CreatedDate
+	@Column(name = "data_criacao")
+	private LocalDateTime dataCriacao;
+
+	@LastModifiedDate
+	@Column(name = "data_alteracao")
+	private LocalDateTime dataAlteracao;
+	
+	@Column(name = "id_user")
+	private UUID idUser;
 
 	@Override
 	public String toString() {
