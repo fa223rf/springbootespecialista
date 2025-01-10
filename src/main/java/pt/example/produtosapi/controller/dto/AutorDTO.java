@@ -1,10 +1,11 @@
 package pt.example.produtosapi.controller.dto;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 import pt.example.produtosapi.model.Autor;
 
-public record AutorDTO(String nome, LocalDate dataNascimento, String nacionalidade) {
+public record AutorDTO(UUID id, String nome, LocalDate dataNascimento, String nacionalidade) {
 	
 	public Autor mapearParaAutor() {
 		Autor a = new Autor();

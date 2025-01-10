@@ -46,7 +46,7 @@ public class Autor {
 	private List<Livro> livros;
 	
 	@CreatedDate
-	@Column(name = "data_criacao")
+	@Column(name = "data_criacao", updatable = false)
 	private LocalDateTime dataCriacao;
 
 	@LastModifiedDate

@@ -1,11 +1,20 @@
 package pt.example.produtosapi.controller;
 
 import java.net.URI;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -33,5 +42,52 @@ public class AutorController {
 				.buildAndExpand(autorEntidade.getId()).toUri();
 		
 		return ResponseEntity.created(location).build();
+	}
+	
+	@GetMapping("{id}")
+	public ResponseEntity<AutorDTO> obterDetalhes(@PathVariable String id) {
+		UUID uuid = UUID.fromString(id);
+		Optional<Autor> opt = autorSrv.obterDetalhes(uuid);
+		if (opt.isPresent()) {
+			Autor a = opt.get();
+			AutorDTO dto = new AutorDTO(a.getId(), a.getNome(), a.getDataNascimento(), a.getNacionalidade());
+			return ResponseEntity.ok(dto);
+		}
+		return ResponseEntity.notFound().build();
+	}
+	
+	@DeleteMapping("{id}")
+	public ResponseEntity<Void> apagar(@PathVariable String id) {
+		UUID uuid = UUID.fromString(id);
+		Optional<Autor> opt = autorSrv.obterDetalhes(uuid);
+		if (opt.isEmpty())
+			return ResponseEntity.notFound().build();
+		autorSrv.apagar(opt.get());
+		return ResponseEntity.noContent().build();
+	}
+	
+	@GetMapping
+	public ResponseEntity<List<AutorDTO>> filtragem(@RequestParam(value = "nome", required = false) String nome,
+			@RequestParam(value = "nacionalidade", required = false) String nacionalidade) {
+		
+		List<Autor> autores = autorSrv.filtragem(nome, nacionalidade);
+		List<AutorDTO> dtoAutores = autores.stream()
+				.map(a -> new AutorDTO(a.getId(), a.getNome(), a.getDataNascimento(), a.getNacionalidade()))
+				.collect(Collectors.toList());
+		return ResponseEntity.ok(dtoAutores);
+	}
+	
+	@PutMapping("{id}")
+	public ResponseEntity<Void> atualizar(@PathVariable String id, @RequestBody AutorDTO autor) {
+		UUID uuid = UUID.fromString(id);
+		Optional<Autor> opt = autorSrv.obterDetalhes(uuid);
+		if (opt.isEmpty())
+			return ResponseEntity.notFound().build();
+		Autor atualizar = opt.get();
+		atualizar.setNome(autor.nome());
+		atualizar.setDataNascimento(autor.dataNascimento());
+		atualizar.setNacionalidade(autor.nacionalidade());
+		autorSrv.salvar(atualizar);
+		return ResponseEntity.noContent().build();
 	}
 }
