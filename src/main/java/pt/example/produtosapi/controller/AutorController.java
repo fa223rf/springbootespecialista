@@ -19,6 +19,9 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import pt.example.produtosapi.controller.dto.AutorDTO;
+import pt.example.produtosapi.controller.dto.ErroResposta;
+import pt.example.produtosapi.exceptions.OperacaoNaoPermitidaException;
+import pt.example.produtosapi.exceptions.RegistoDuplicadoException;
 import pt.example.produtosapi.model.Autor;
 import pt.example.produtosapi.service.AutorService;
 
@@ -33,15 +36,20 @@ public class AutorController {
 	}
 
 	@PostMapping
-	public ResponseEntity<Void> salvar(@RequestBody AutorDTO autor) {
+	public ResponseEntity<?> salvar(@RequestBody AutorDTO autor) {
 		Autor autorEntidade = autor.mapearParaAutor();
-		autorSrv.salvar(autorEntidade);
-
-		// http://localhost:8080/autores/15d7ea9d-36b4-4f99-8b5b-921264f191ce
-		URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
-				.buildAndExpand(autorEntidade.getId()).toUri();
-		
-		return ResponseEntity.created(location).build();
+		try {
+			autorSrv.salvar(autorEntidade);
+	
+			// http://localhost:8080/autores/15d7ea9d-36b4-4f99-8b5b-921264f191ce
+			URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
+					.buildAndExpand(autorEntidade.getId()).toUri();
+			
+			return ResponseEntity.created(location).build();
+		} catch (RegistoDuplicadoException e) {
+			var erroDto = ErroResposta.conflito(e.getMessage());
+			return ResponseEntity.status(erroDto.status()).body(erroDto);
+		}
 	}
 	
 	@GetMapping("{id}")
@@ -57,13 +65,18 @@ public class AutorController {
 	}
 	
 	@DeleteMapping("{id}")
-	public ResponseEntity<Void> apagar(@PathVariable String id) {
+	public ResponseEntity<?> apagar(@PathVariable String id) {
 		UUID uuid = UUID.fromString(id);
 		Optional<Autor> opt = autorSrv.obterDetalhes(uuid);
 		if (opt.isEmpty())
 			return ResponseEntity.notFound().build();
-		autorSrv.apagar(opt.get());
-		return ResponseEntity.noContent().build();
+		try {
+			autorSrv.apagar(opt.get());
+			return ResponseEntity.noContent().build();
+		} catch (OperacaoNaoPermitidaException e) {
+			var erroDto = ErroResposta.respostaPadrao(e.getMessage());
+			return ResponseEntity.status(erroDto.status()).body(erroDto);
+		}
 	}
 	
 	@GetMapping
@@ -78,7 +91,7 @@ public class AutorController {
 	}
 	
 	@PutMapping("{id}")
-	public ResponseEntity<Void> atualizar(@PathVariable String id, @RequestBody AutorDTO autor) {
+	public ResponseEntity<Object> atualizar(@PathVariable String id, @RequestBody AutorDTO autor) {
 		UUID uuid = UUID.fromString(id);
 		Optional<Autor> opt = autorSrv.obterDetalhes(uuid);
 		if (opt.isEmpty())
@@ -87,7 +100,12 @@ public class AutorController {
 		atualizar.setNome(autor.nome());
 		atualizar.setDataNascimento(autor.dataNascimento());
 		atualizar.setNacionalidade(autor.nacionalidade());
-		autorSrv.salvar(atualizar);
-		return ResponseEntity.noContent().build();
+		try {
+			autorSrv.salvar(atualizar);
+			return ResponseEntity.noContent().build();
+		} catch (RegistoDuplicadoException e) {
+			var erroDto = ErroResposta.conflito(e.getMessage());
+			return ResponseEntity.status(erroDto.status()).body(erroDto);
+		}
 	}
 }

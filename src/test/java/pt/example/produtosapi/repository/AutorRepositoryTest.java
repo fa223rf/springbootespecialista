@@ -10,6 +10,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
 import pt.example.produtosapi.model.Autor;
 import pt.example.produtosapi.model.GeneroLivro;
@@ -40,10 +41,13 @@ class AutorRepositoryTest {
 	}
 	
 	@Test
+	@Transactional
 	void buscarAutorPeloId() {
-		Optional<Autor> a = autorRep.findById(UUID.fromString("b1c95b9d-0850-4f34-93c0-dab1b5118a68"));
-		if (a.isPresent())  
+		Optional<Autor> a = autorRep.findById(UUID.fromString("ce6c9dbf-b1d3-4a58-8ba3-f3ae5ebef1dd"));
+		if (a.isPresent()) {
+			System.out.println(a.get().getLivros().size());
 			System.out.println(a.get());
+		}
 	}
 	
 	@Test
@@ -82,5 +86,15 @@ class AutorRepositoryTest {
 		List<Livro> livros = livroRep.findByAutor(a);
 		a.setLivros(livros);
 		a.getLivros().forEach(System.out::println);
+	}
+	
+	@Test
+	void verificarAutor() {
+		Autor a = new Autor();
+		a.setNome("Autor 6");
+		a.setDataNascimento(LocalDate.of(1989, 3, 12));
+		a.setNacionalidade("Portuguesa");
+		boolean existeAutor = autorRep.existsByNomeAndDataNascimentoAndNacionalidade(a.getNome(), a.getDataNascimento(), a.getNacionalidade());
+		System.out.println(existeAutor ? "Autor existe" : "Autor não exite");
 	}
 }
