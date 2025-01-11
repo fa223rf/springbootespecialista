@@ -84,7 +84,7 @@ public class AutorController {
 	public ResponseEntity<List<AutorDTO>> filtragem(@RequestParam(value = "nome", required = false) String nome,
 			@RequestParam(value = "nacionalidade", required = false) String nacionalidade) {
 		
-		List<Autor> autores = autorSrv.filtragem(nome, nacionalidade);
+		List<Autor> autores = autorSrv.filtragemByExample(nome, nacionalidade);
 		List<AutorDTO> dtoAutores = autores.stream()
 				.map(a -> new AutorDTO(a.getId(), a.getNome(), a.getDataNascimento(), a.getNacionalidade()))
 				.collect(Collectors.toList());

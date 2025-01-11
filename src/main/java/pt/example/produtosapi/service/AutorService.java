@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.springframework.data.domain.Example;
+import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
@@ -45,6 +47,22 @@ public class AutorService {
 			return autorRep.findByNacionalidade(nacionalidade);
 		return autorRep.findAll();
 	}
+	
+	public List<Autor> filtragemByExample(String nome, String nacionalidade) {
+		var autor = new Autor();
+		autor.setNome(nome);
+		autor.setNacionalidade(nacionalidade);
+		
+		ExampleMatcher matcher = ExampleMatcher.matching()
+				.withIgnoreNullValues()
+				.withIgnorePaths("id", "dataCriacao") // nao é necessario
+				.withIgnoreCase()
+				.withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING);
+
+		Example<Autor> example = Example.of(autor, matcher);
+		return autorRep.findAll(example);
+	}
+	
 	
 	private boolean possuiLivro(Autor a) {
 		return livroRep.existsByAutor(a);
