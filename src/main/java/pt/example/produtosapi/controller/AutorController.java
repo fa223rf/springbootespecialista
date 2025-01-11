@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import jakarta.validation.Valid;
 import pt.example.produtosapi.controller.dto.AutorDTO;
 import pt.example.produtosapi.controller.dto.ErroResposta;
 import pt.example.produtosapi.exceptions.OperacaoNaoPermitidaException;
@@ -36,7 +37,7 @@ public class AutorController {
 	}
 
 	@PostMapping
-	public ResponseEntity<?> salvar(@RequestBody AutorDTO autor) {
+	public ResponseEntity<?> salvar(@RequestBody @Valid AutorDTO autor) {
 		Autor autorEntidade = autor.mapearParaAutor();
 		try {
 			autorSrv.salvar(autorEntidade);
@@ -91,7 +92,7 @@ public class AutorController {
 	}
 	
 	@PutMapping("{id}")
-	public ResponseEntity<Object> atualizar(@PathVariable String id, @RequestBody AutorDTO autor) {
+	public ResponseEntity<Object> atualizar(@PathVariable String id, @RequestBody @Valid AutorDTO autor) {
 		UUID uuid = UUID.fromString(id);
 		Optional<Autor> opt = autorSrv.obterDetalhes(uuid);
 		if (opt.isEmpty())
