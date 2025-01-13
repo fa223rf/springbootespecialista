@@ -1,5 +1,8 @@
 package pt.example.produtosapi.service;
 
+import java.util.Optional;
+import java.util.UUID;
+
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
@@ -14,5 +17,9 @@ public class LivroService {
 	
 	public Livro gravar(Livro livro) {
 		return livroRep.save(livro);
+	}
+	
+	public Optional<Livro> obterLivro(UUID id) {
+		return livroRep.findById(id);
 	}
 }
