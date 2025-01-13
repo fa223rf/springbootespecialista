@@ -22,4 +22,8 @@ public class LivroService {
 	public Optional<Livro> obterLivro(UUID id) {
 		return livroRep.findById(id);
 	}
+	
+	public void apagarLivro(Livro livro) {
+		livroRep.delete(livro);
+	}
 }

@@ -4,6 +4,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -38,5 +39,15 @@ public class LivroController implements GenericController {
 	public ResponseEntity<ResultadoPesquisaLivroDTO> obterDetalhes(@PathVariable String id) {
 		Optional<ResultadoPesquisaLivroDTO> resul = service.obterLivro(UUID.fromString(id)).map(mapper::toDto);
 		return ResponseEntity.of(resul);
+	}
+	
+	@DeleteMapping("{id}")
+	public ResponseEntity<?> apagarLivro(@PathVariable String id) {
+		return service.obterLivro(UUID.fromString(id))
+				.map(livro -> {
+					service.apagarLivro(livro);
+					return ResponseEntity.noContent().build();
+				})
+				.orElse(ResponseEntity.notFound().build());
 	}
 }
