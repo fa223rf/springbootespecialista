@@ -55,7 +55,7 @@ public class AutorService {
 		
 		ExampleMatcher matcher = ExampleMatcher.matching()
 				.withIgnoreNullValues()
-				.withIgnorePaths("id", "dataCriacao") // nao é necessario
+				.withIgnorePaths("id", "dataCriacao")
 				.withIgnoreCase()
 				.withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING);
 

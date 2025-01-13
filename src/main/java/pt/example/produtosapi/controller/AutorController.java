@@ -21,6 +21,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import jakarta.validation.Valid;
 import pt.example.produtosapi.controller.dto.AutorDTO;
 import pt.example.produtosapi.controller.dto.ErroResposta;
+import pt.example.produtosapi.controller.mappers.AutorMapper;
 import pt.example.produtosapi.exceptions.OperacaoNaoPermitidaException;
 import pt.example.produtosapi.exceptions.RegistoDuplicadoException;
 import pt.example.produtosapi.model.Autor;
@@ -31,38 +32,39 @@ import pt.example.produtosapi.service.AutorService;
 public class AutorController {
 
 	private final AutorService autorSrv;
+	private final AutorMapper mapper;
 	
-	public AutorController(AutorService autorSrv) {
+	public AutorController(AutorService autorSrv, AutorMapper mapper) {
 		this.autorSrv = autorSrv;
+		this.mapper = mapper;
 	}
 
 	@PostMapping
-	public ResponseEntity<?> salvar(@RequestBody @Valid AutorDTO autor) {
-		Autor autorEntidade = autor.mapearParaAutor();
+	public ResponseEntity<?> salvar(@RequestBody @Valid AutorDTO dto) {
+		Autor autorEntidade = mapper.toEntity(dto);
 		try {
 			autorSrv.salvar(autorEntidade);
-	
-			// http://localhost:8080/autores/15d7ea9d-36b4-4f99-8b5b-921264f191ce
-			URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
-					.buildAndExpand(autorEntidade.getId()).toUri();
-			
-			return ResponseEntity.created(location).build();
 		} catch (RegistoDuplicadoException e) {
 			var erroDto = ErroResposta.conflito(e.getMessage());
 			return ResponseEntity.status(erroDto.status()).body(erroDto);
 		}
+
+		// http://localhost:8080/autores/15d7ea9d-36b4-4f99-8b5b-921264f191ce
+		URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
+				.buildAndExpand(autorEntidade.getId()).toUri();
+		
+		return ResponseEntity.created(location).build();
 	}
 	
 	@GetMapping("{id}")
 	public ResponseEntity<AutorDTO> obterDetalhes(@PathVariable String id) {
 		UUID uuid = UUID.fromString(id);
 		Optional<Autor> opt = autorSrv.obterDetalhes(uuid);
-		if (opt.isPresent()) {
-			Autor a = opt.get();
-			AutorDTO dto = new AutorDTO(a.getId(), a.getNome(), a.getDataNascimento(), a.getNacionalidade());
-			return ResponseEntity.ok(dto);
-		}
-		return ResponseEntity.notFound().build();
+		return opt.map(autor -> {
+					AutorDTO autorDto = mapper.toDto(autor);
+					return ResponseEntity.ok(autorDto);
+				})
+				.orElseGet(() -> ResponseEntity.notFound().build());
 	}
 	
 	@DeleteMapping("{id}")
@@ -86,7 +88,7 @@ public class AutorController {
 		
 		List<Autor> autores = autorSrv.filtragemByExample(nome, nacionalidade);
 		List<AutorDTO> dtoAutores = autores.stream()
-				.map(a -> new AutorDTO(a.getId(), a.getNome(), a.getDataNascimento(), a.getNacionalidade()))
+				.map(mapper::toDto)
 				.collect(Collectors.toList());
 		return ResponseEntity.ok(dtoAutores);
 	}
