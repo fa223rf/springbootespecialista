@@ -19,10 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 import pt.example.produtosapi.controller.dto.AutorDTO;
-import pt.example.produtosapi.controller.dto.ErroResposta;
 import pt.example.produtosapi.controller.mappers.AutorMapper;
-import pt.example.produtosapi.exceptions.OperacaoNaoPermitidaException;
-import pt.example.produtosapi.exceptions.RegistoDuplicadoException;
 import pt.example.produtosapi.model.Autor;
 import pt.example.produtosapi.service.AutorService;
 
@@ -39,14 +36,9 @@ public class AutorController implements GenericController {
 	}
 
 	@PostMapping
-	public ResponseEntity<?> salvar(@RequestBody @Valid AutorDTO dto) {
+	public ResponseEntity<Void> salvar(@RequestBody @Valid AutorDTO dto) {
 		Autor autorEntidade = mapper.toEntity(dto);
-		try {
-			autorSrv.salvar(autorEntidade);
-		} catch (RegistoDuplicadoException e) {
-			var erroDto = ErroResposta.conflito(e.getMessage());
-			return ResponseEntity.status(erroDto.status()).body(erroDto);
-		}
+		autorSrv.salvar(autorEntidade);
 
 		// http://localhost:8080/autores/15d7ea9d-36b4-4f99-8b5b-921264f191ce
 		URI location = this.gerarHeaderLocation(autorEntidade.getId());
@@ -65,20 +57,15 @@ public class AutorController implements GenericController {
 	}
 	
 	@DeleteMapping("{id}")
-	public ResponseEntity<?> apagar(@PathVariable String id) {
+	public ResponseEntity<Void> apagar(@PathVariable String id) {
 		UUID uuid = UUID.fromString(id);
 		Optional<Autor> opt = autorSrv.obterDetalhes(uuid);
 		if (opt.isEmpty())
 			return ResponseEntity.notFound().build();
-		try {
-			autorSrv.apagar(opt.get());
-			return ResponseEntity.noContent().build();
-		} catch (OperacaoNaoPermitidaException e) {
-			var erroDto = ErroResposta.respostaPadrao(e.getMessage());
-			return ResponseEntity.status(erroDto.status()).body(erroDto);
-		}
+		autorSrv.apagar(opt.get());
+		return ResponseEntity.noContent().build();
 	}
-	
+
 	@GetMapping
 	public ResponseEntity<List<AutorDTO>> filtragem(@RequestParam(value = "nome", required = false) String nome,
 			@RequestParam(value = "nacionalidade", required = false) String nacionalidade) {
@@ -91,7 +78,7 @@ public class AutorController implements GenericController {
 	}
 	
 	@PutMapping("{id}")
-	public ResponseEntity<Object> atualizar(@PathVariable String id, @RequestBody @Valid AutorDTO autor) {
+	public ResponseEntity<Void> atualizar(@PathVariable String id, @RequestBody @Valid AutorDTO autor) {
 		UUID uuid = UUID.fromString(id);
 		Optional<Autor> opt = autorSrv.obterDetalhes(uuid);
 		if (opt.isEmpty())
@@ -100,12 +87,7 @@ public class AutorController implements GenericController {
 		atualizar.setNome(autor.nome());
 		atualizar.setDataNascimento(autor.dataNascimento());
 		atualizar.setNacionalidade(autor.nacionalidade());
-		try {
-			autorSrv.salvar(atualizar);
-			return ResponseEntity.noContent().build();
-		} catch (RegistoDuplicadoException e) {
-			var erroDto = ErroResposta.conflito(e.getMessage());
-			return ResponseEntity.status(erroDto.status()).body(erroDto);
-		}
+		autorSrv.salvar(atualizar);
+		return ResponseEntity.noContent().build();
 	}
 }

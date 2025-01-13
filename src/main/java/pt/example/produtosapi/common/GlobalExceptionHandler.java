@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import pt.example.produtosapi.controller.dto.ErroCampo;
 import pt.example.produtosapi.controller.dto.ErroResposta;
+import pt.example.produtosapi.exceptions.OperacaoNaoPermitidaException;
+import pt.example.produtosapi.exceptions.RegistoDuplicadoException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -22,5 +24,23 @@ public class GlobalExceptionHandler {
 				.map(fe -> new ErroCampo(fe.getField(), fe.getDefaultMessage()))
 				.collect(Collectors.toList());
 		return new ErroResposta(HttpStatus.UNPROCESSABLE_ENTITY.value(), "Erro de validação!", listaErros);
+	}
+	
+	@ExceptionHandler(RegistoDuplicadoException.class)
+	@ResponseStatus(HttpStatus.CONFLICT)
+	public ErroResposta handleRegistoDuplicadoException(RegistoDuplicadoException e) {
+		return ErroResposta.conflito(e.getMessage());
+	}
+	
+	@ExceptionHandler
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public ErroResposta handleOperacaoNaoPermitidaException(OperacaoNaoPermitidaException e) {
+		return ErroResposta.respostaPadrao(e.getMessage());
+	}
+	
+	@ExceptionHandler	
+	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+	public ErroResposta hangleErrosNaoTratados(RuntimeException e) {
+		return new ErroResposta(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Ocorreu um erro inesperado!");
 	}
 }
