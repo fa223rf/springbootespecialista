@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -70,5 +71,22 @@ public class LivroController implements GenericController {
 		var resultado = service.pesquisa(isbn, titulo, nomeAutor, genero, anoPublicacao);
 		var dto =	resultado.stream().map(mapper::toDto).collect(Collectors.toList());
 		return ResponseEntity.ok(dto);
+	}
+	
+	@PutMapping("{id}")
+	public ResponseEntity<?> atualizar(@PathVariable UUID id, @RequestBody @Valid RegistoLivroDTO dtoLivro) {
+		return service.obterLivro(id)
+			.map(livro -> {
+				Livro livroAux = mapper.toEntity(dtoLivro);
+				livro.setIsbn(livroAux.getIsbn());
+				livro.setDataPublicacao(livroAux.getDataPublicacao());
+				livro.setGenero(livroAux.getGenero());
+				livro.setTitulo(livroAux.getTitulo());
+				livro.setPreco(livroAux.getPreco());
+				livro.setAutor(livroAux.getAutor());
+				service.gravar(livro);
+				return ResponseEntity.noContent().build();
+			})
+			.orElse(ResponseEntity.notFound().build());
 	}
 }

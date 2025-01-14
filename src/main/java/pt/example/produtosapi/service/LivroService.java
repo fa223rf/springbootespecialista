@@ -11,6 +11,8 @@ import lombok.RequiredArgsConstructor;
 import pt.example.produtosapi.model.GeneroLivro;
 import pt.example.produtosapi.model.Livro;
 import pt.example.produtosapi.repository.LivroRepository;
+import pt.example.produtosapi.validator.LivroValidator;
+
 import static pt.example.produtosapi.repository.specs.LivroSpecs.*;
 
 @Service
@@ -18,8 +20,10 @@ import static pt.example.produtosapi.repository.specs.LivroSpecs.*;
 public class LivroService {
 
 	private final LivroRepository livroRep;
+	private final LivroValidator validator;
 	
 	public Livro gravar(Livro livro) {
+		validator.validar(livro);
 		return livroRep.save(livro);
 	}
 	
