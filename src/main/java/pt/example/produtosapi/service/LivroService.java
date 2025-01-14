@@ -4,6 +4,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
@@ -35,7 +38,8 @@ public class LivroService {
 		livroRep.delete(livro);
 	}
 	
-	public List<Livro> pesquisa(String isbn, String titulo, String nomeAutor, GeneroLivro genero, Integer anoPublicacao) {
+	public Page<Livro> pesquisa(String isbn, String titulo, String nomeAutor, GeneroLivro genero, Integer anoPublicacao,
+			Integer pagina, Integer tamanhoPagina) {
 //		Specification<Livro> specs = Specification.where(isbnEqual(isbn)).and(tituloLike(titulo)).and(generoEqual(genero));
 
 		Specification<Livro> specs = Specification.where((root, query, cb) -> cb.conjunction()); // 1 = 1
@@ -54,7 +58,9 @@ public class LivroService {
 		if (nomeAutor != null)
 			specs = specs.and(nomeAutorLike(nomeAutor));
 		
-		return livroRep.findAll(specs);
+		Pageable pageRequest = PageRequest.of(pagina, tamanhoPagina);
+		
+		return livroRep.findAll(specs, pageRequest);
 	}
 	
 }

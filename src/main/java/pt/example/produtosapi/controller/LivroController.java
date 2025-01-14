@@ -1,10 +1,9 @@
 package pt.example.produtosapi.controller;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -57,7 +56,7 @@ public class LivroController implements GenericController {
 	}
 
 	@GetMapping
-	public ResponseEntity<List<ResultadoPesquisaLivroDTO>> pesquisa(
+	public ResponseEntity<Page<ResultadoPesquisaLivroDTO>> pesquisa(
 			@RequestParam(value = "isbn", required = false)
 			String isbn,
 			@RequestParam(value = "titulo", required = false)
@@ -67,9 +66,13 @@ public class LivroController implements GenericController {
 			@RequestParam(value = "genero", required = false)
 			GeneroLivro genero,
 			@RequestParam(value = "ano-publicacao", required = false)
-			Integer anoPublicacao) {
-		var resultado = service.pesquisa(isbn, titulo, nomeAutor, genero, anoPublicacao);
-		var dto =	resultado.stream().map(mapper::toDto).collect(Collectors.toList());
+			Integer anoPublicacao,
+			@RequestParam(defaultValue = "0")
+			Integer pagina,
+			@RequestParam(value = "tamanho-pagina", defaultValue = "10")
+			Integer tamanhoPagina) {
+		Page<Livro> paginaResult = service.pesquisa(isbn, titulo, nomeAutor, genero, anoPublicacao, pagina, tamanhoPagina);
+		Page<ResultadoPesquisaLivroDTO> dto = paginaResult.map(mapper::toDto);
 		return ResponseEntity.ok(dto);
 	}
 	
