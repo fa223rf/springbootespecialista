@@ -4,7 +4,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
-import org.springframework.security.config.annotation.authentication.configurers.provisioning.UserDetailsManagerConfigurer.UserDetailsBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -28,7 +27,7 @@ public class SecurityConfiguration {
 				//.formLogin(Customizer.withDefaults())
 				.formLogin(customizer -> customizer.loginPage("/login").permitAll())
 				.authorizeHttpRequests(authorize -> {
-					//authorize.requestMatchers(HttpMethod.POST, "/autores/**").hasRole("ADMIN");
+					authorize.requestMatchers(HttpMethod.POST, "/utilizadores/**").permitAll();
 					authorize.requestMatchers("/autores/**").hasRole("ADMIN");
 					authorize.requestMatchers("/livros/**").hasAnyRole("ADMIN", "USER");					
 					authorize.anyRequest().authenticated();
