@@ -17,8 +17,10 @@ public class CustomUserDetailsService implements UserDetailsService {
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 		Utilizador util = service.obterPorLogin(username);
-		if (util == null)
+		if (util == null) {
+			System.out.println("user nao existe");
 			throw new UsernameNotFoundException("Utilizador não encontrado.");
+		}
 		return User.builder()
 				.username(util.getLogin())
 				.password(util.getSenha())

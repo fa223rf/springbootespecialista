@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -44,6 +45,12 @@ public class GlobalExceptionHandler {
 	public ErroResposta handleCampoInvalidoException(CampoInvalidoException e) {
 		return new ErroResposta(HttpStatus.UNPROCESSABLE_ENTITY.value(), "Erro de validação",
 				List.of(new ErroCampo(e.getCampo(), e.getMessage())));
+	}
+	
+	@ExceptionHandler
+	@ResponseStatus(HttpStatus.FORBIDDEN)
+	public ErroResposta handleAccessDenied(AccessDeniedException e) {
+		return new ErroResposta(HttpStatus.FORBIDDEN.value(), "Acesso negado.");
 	}
 	
 	@ExceptionHandler	

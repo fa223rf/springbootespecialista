@@ -7,6 +7,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -35,6 +36,7 @@ public class AutorController implements GenericController {
 		this.mapper = mapper;
 	}
 
+	@PreAuthorize("hasRole('GERENTE')")
 	@PostMapping
 	public ResponseEntity<Void> salvar(@RequestBody @Valid AutorDTO dto) {
 		Autor autorEntidade = mapper.toEntity(dto);
@@ -45,6 +47,7 @@ public class AutorController implements GenericController {
 		return ResponseEntity.created(location).build();
 	}
 	
+	@PreAuthorize("hasAnyRole('OPERADOR','GERENTE')")
 	@GetMapping("{id}")
 	public ResponseEntity<AutorDTO> obterDetalhes(@PathVariable String id) {
 		UUID uuid = UUID.fromString(id);
@@ -56,6 +59,7 @@ public class AutorController implements GenericController {
 				.orElseGet(() -> ResponseEntity.notFound().build());
 	}
 	
+	@PreAuthorize("hasRole('GERENTE')")
 	@DeleteMapping("{id}")
 	public ResponseEntity<Void> apagar(@PathVariable String id) {
 		UUID uuid = UUID.fromString(id);
@@ -67,6 +71,7 @@ public class AutorController implements GenericController {
 	}
 
 	@GetMapping
+	@PreAuthorize("hasAnyRole('OPERADOR','GERENTE')")
 	public ResponseEntity<List<AutorDTO>> filtragem(@RequestParam(value = "nome", required = false) String nome,
 			@RequestParam(value = "nacionalidade", required = false) String nacionalidade) {
 		
@@ -77,6 +82,7 @@ public class AutorController implements GenericController {
 		return ResponseEntity.ok(dtoAutores);
 	}
 	
+	@PreAuthorize("hasRole('GERENTE')")
 	@PutMapping("{id}")
 	public ResponseEntity<Void> atualizar(@PathVariable String id, @RequestBody @Valid AutorDTO autor) {
 		UUID uuid = UUID.fromString(id);

@@ -4,6 +4,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -17,6 +18,7 @@ import pt.example.produtosapi.service.UtilizadorService;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity(securedEnabled = true, jsr250Enabled = true)
 public class SecurityConfiguration {
 
 	@Bean
@@ -24,12 +26,9 @@ public class SecurityConfiguration {
 		return http
 				.csrf(AbstractHttpConfigurer::disable)
 				.httpBasic(Customizer.withDefaults())
-				//.formLogin(Customizer.withDefaults())
 				.formLogin(customizer -> customizer.loginPage("/login").permitAll())
 				.authorizeHttpRequests(authorize -> {
 					authorize.requestMatchers(HttpMethod.POST, "/utilizadores/**").permitAll();
-					authorize.requestMatchers("/autores/**").hasRole("ADMIN");
-					authorize.requestMatchers("/livros/**").hasAnyRole("ADMIN", "USER");					
 					authorize.anyRequest().authenticated();
 				})
 				.build();
