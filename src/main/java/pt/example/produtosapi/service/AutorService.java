@@ -11,8 +11,10 @@ import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 import pt.example.produtosapi.exceptions.OperacaoNaoPermitidaException;
 import pt.example.produtosapi.model.Autor;
+import pt.example.produtosapi.model.Utilizador;
 import pt.example.produtosapi.repository.AutorRepository;
 import pt.example.produtosapi.repository.LivroRepository;
+import pt.example.produtosapi.security.SecurityService;
 import pt.example.produtosapi.validator.AutorValidator;
 
 @Service
@@ -22,9 +24,14 @@ public class AutorService {
 	private final AutorRepository autorRep;
 	private final AutorValidator autorVal;
 	private final LivroRepository livroRep;
+	private final SecurityService securSrv;
 
 	public void salvar(Autor a) {
 		autorVal.validar(a);
+		if (a.getId() == null) {
+			Utilizador logado = securSrv.obterUtilizadorLogado();
+			a.setUserLog(logado);
+		}
 		autorRep.save(a);
 	}
 	

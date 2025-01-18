@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import pt.example.produtosapi.controller.dto.AutorDTO;
 import pt.example.produtosapi.controller.mappers.AutorMapper;
 import pt.example.produtosapi.model.Autor;
@@ -26,20 +27,21 @@ import pt.example.produtosapi.service.AutorService;
 
 @RestController
 @RequestMapping("autores")
+@RequiredArgsConstructor
 public class AutorController implements GenericController {
 
 	private final AutorService autorSrv;
 	private final AutorMapper mapper;
-	
-	public AutorController(AutorService autorSrv, AutorMapper mapper) {
-		this.autorSrv = autorSrv;
-		this.mapper = mapper;
-	}
+//	private UtilizadorService userLog;
 
 	@PreAuthorize("hasRole('GERENTE')")
 	@PostMapping
-	public ResponseEntity<Void> salvar(@RequestBody @Valid AutorDTO dto) {
+	public ResponseEntity<Void> salvar(@RequestBody @Valid AutorDTO dto /*, Authentication authentication*/) {
 		Autor autorEntidade = mapper.toEntity(dto);
+//		UserDetails userLogado = (UserDetails) authentication.getPrincipal();
+//		Utilizador utilLogado = userLog.obterPorLogin(userLogado.getUsername());
+//		autorEntidade.setIdUser(utilLogado.getId());
+//		userLogado.getUsername();
 		autorSrv.salvar(autorEntidade);
 
 		// http://localhost:8080/autores/15d7ea9d-36b4-4f99-8b5b-921264f191ce

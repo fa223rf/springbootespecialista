@@ -64,8 +64,9 @@ public class Livro {
 	@Column(name = "data_alteracao")
 	private LocalDateTime dataAlteracao;
 	
-	@Column(name = "id_user")
-	private UUID idUser;
+	@ManyToOne
+	@JoinColumn(name = "id_user")
+	private Utilizador idUser;
 
 	@Override
 	public String toString() {

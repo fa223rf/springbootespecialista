@@ -16,6 +16,8 @@ import jakarta.persistence.EntityListeners;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -53,8 +55,9 @@ public class Autor {
 	@Column(name = "data_alteracao")
 	private LocalDateTime dataAlteracao;
 	
-	@Column(name = "id_user")
-	private UUID idUser;
+	@ManyToOne
+	@JoinColumn(name = "id_user")
+	private Utilizador userLog;
 
 	@Override
 	public String toString() {
