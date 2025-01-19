@@ -41,7 +41,7 @@ public class SecurityConfiguration {
 		return new BCryptPasswordEncoder(10);
 	}
 	
-	@Bean
+//	@Bean
 	public UserDetailsService userDailsService(UtilizadorService service) {
 		return new CustomUserDetailsService(service);
 	}
