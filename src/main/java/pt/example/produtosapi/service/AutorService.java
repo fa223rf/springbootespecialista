@@ -24,12 +24,11 @@ public class AutorService {
 	private final AutorRepository autorRep;
 	private final AutorValidator autorVal;
 	private final LivroRepository livroRep;
-	private final SecurityService securSrv;
 
 	public void salvar(Autor a) {
 		autorVal.validar(a);
 		if (a.getId() == null) {
-			Utilizador logado = securSrv.obterUtilizadorLogado();
+			Utilizador logado = SecurityService.obterUtilizadorLogado();
 			a.setUserLog(logado);
 		}
 		autorRep.save(a);

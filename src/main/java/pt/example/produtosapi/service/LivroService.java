@@ -29,12 +29,11 @@ public class LivroService {
 
 	private final LivroRepository livroRep;
 	private final LivroValidator validator;
-	private final SecurityService loggedSer;
 	
 	public Livro gravar(Livro livro) {
 		validator.validar(livro);
 		if (livro.getId() == null) {
-			Utilizador u = loggedSer.obterUtilizadorLogado();
+			Utilizador u = SecurityService.obterUtilizadorLogado();
 			livro.setIdUser(u);
 		}
 			
