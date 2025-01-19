@@ -17,7 +17,7 @@ import pt.example.produtosapi.model.Utilizador;
 public class CustomAuthentication implements Authentication {
 
 	private final Utilizador userLogged;
-	
+
 	@Override
 	public String getName() {
 		return userLogged.getLogin();
@@ -27,7 +27,7 @@ public class CustomAuthentication implements Authentication {
 	public Collection<? extends GrantedAuthority> getAuthorities() {
 		String[] roles = userLogged.getRoles().split(";");
 		return Arrays.stream(roles)
-				.map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+				.map(SimpleGrantedAuthority::new)
 				.collect(Collectors.toList());
 	}
 
