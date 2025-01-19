@@ -26,11 +26,13 @@ public class SecurityConfiguration {
 		return http
 				.csrf(AbstractHttpConfigurer::disable)
 				.httpBasic(Customizer.withDefaults())
-				.formLogin(customizer -> customizer.loginPage("/login").permitAll())
+				.formLogin(Customizer.withDefaults())
+				//.formLogin(customizer -> customizer.loginPage("/login").permitAll())
 				.authorizeHttpRequests(authorize -> {
 					authorize.requestMatchers(HttpMethod.POST, "/utilizadores/**").permitAll();
 					authorize.anyRequest().authenticated();
 				})
+				.oauth2Login(Customizer.withDefaults())
 				.build();
 	}
 	

@@ -14,6 +14,13 @@ spring:
     show-sql: true
     properties:
       hibernate.format_sql: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 413546536716-8tbablbgo4ga3ghiiopvb3e1cbv10g5f.apps.googleusercontent.com
+            client-secret: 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
 
 #spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 #spring.jpa.properties.hibernate.show_sql=true
