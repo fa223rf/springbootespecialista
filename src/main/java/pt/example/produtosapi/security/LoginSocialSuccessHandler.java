@@ -28,10 +28,23 @@ public class LoginSocialSuccessHandler extends SavedRequestAwareAuthenticationSu
 		OAuth2AuthenticationToken oauth2AuthTok = (OAuth2AuthenticationToken) authentication;
 		OAuth2User oauth2User = oauth2AuthTok.getPrincipal();
 		String email = oauth2User.getAttribute("email");
-		Utilizador u = service.obterPorEmail(email);
-		authentication = new CustomAuthentication(u);
+		Utilizador user = service.obterPorEmail(email);
+		if (user == null) { // caso o email nao esteja registado na bd
+			user = criarUtilizadorPorDefeito(email);
+		}
+		authentication = new CustomAuthentication(user);
 		SecurityContextHolder.getContext().setAuthentication(authentication);
 		super.onAuthenticationSuccess(request, response, authentication);
+	}
+	
+	private Utilizador criarUtilizadorPorDefeito(String email) {
+		Utilizador u = new Utilizador();
+		u.setEmail(email);
+		u.setLogin(email.substring(0, email.indexOf('@')));
+		u.setRoles("OPERADOR");
+		u.setSenha("321");
+		service.salvar(u);
+		return u;
 	}
 
 }

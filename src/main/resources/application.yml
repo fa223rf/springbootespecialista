@@ -19,8 +19,8 @@ spring:
       client:
         registration:
           google:
-            client-id: 413546536716-8tbablbgo4ga3ghiiopvb3e1cbv10g5f.apps.googleusercontent.com
-            client-secret: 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
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
 
 #spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 #spring.jpa.properties.hibernate.show_sql=true
