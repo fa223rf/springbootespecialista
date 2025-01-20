@@ -5,6 +5,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import pt.example.produtosapi.security.CustomAuthentication;
+
 @Controller
 public class LoginViewController {
 	
@@ -16,6 +18,8 @@ public class LoginViewController {
 	@GetMapping("/")
 	@ResponseBody
 	public String paginaHome(Authentication authentication) {
+		if (authentication instanceof CustomAuthentication customAuth)
+			System.out.println(customAuth.getName());
 		return "olá " + authentication.getName();
 	}
 }

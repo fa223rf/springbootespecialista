@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import pt.example.produtosapi.controller.dto.UtilizadorDTO;
 import pt.example.produtosapi.controller.mappers.UtilizadorMapper;
@@ -21,7 +22,7 @@ public class UtilizadorController {
 	
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public void salvar(@RequestBody UtilizadorDTO dto) {
+	public void salvar(@RequestBody @Valid UtilizadorDTO dto) {
 		var user = mapper.toEntity(dto);
 		service.salvar(user);
 	}

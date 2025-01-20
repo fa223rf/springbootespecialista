@@ -25,4 +25,7 @@ public class Utilizador {
 //	@Type(ListArrayType.class)
 	@Column(name = "roles", length = 100)
 	private String roles;
+	
+	@Column(length = 100, nullable = false)
+	private String email;
 }

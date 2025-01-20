@@ -9,5 +9,4 @@ import pt.example.produtosapi.model.Utilizador;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface UtilizadorMapper {
 	Utilizador toEntity(UtilizadorDTO dto);
-	UtilizadorDTO toDto(Utilizador user);
 }

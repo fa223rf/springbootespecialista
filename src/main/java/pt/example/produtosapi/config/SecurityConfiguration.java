@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 import pt.example.produtosapi.security.CustomUserDetailsService;
+import pt.example.produtosapi.security.LoginSocialSuccessHandler;
 import pt.example.produtosapi.service.UtilizadorService;
 
 @Configuration
@@ -23,7 +24,7 @@ import pt.example.produtosapi.service.UtilizadorService;
 public class SecurityConfiguration {
 
 	@Bean
-	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+	public SecurityFilterChain securityFilterChain(HttpSecurity http, LoginSocialSuccessHandler loginSocial) throws Exception {
 		return http
 				.csrf(AbstractHttpConfigurer::disable)
 				.httpBasic(Customizer.withDefaults())
@@ -33,7 +34,7 @@ public class SecurityConfiguration {
 					authorize.requestMatchers(HttpMethod.POST, "/utilizadores/**").permitAll();
 					authorize.anyRequest().authenticated();
 				})
-				.oauth2Login(Customizer.withDefaults())
+				.oauth2Login(oauth2 -> oauth2.successHandler(loginSocial))
 				.build();
 	}
 	

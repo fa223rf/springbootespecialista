@@ -22,4 +22,8 @@ public class UtilizadorService {
 	public Utilizador obterPorLogin(String login) {
 		return utilizRep.findByLogin(login);
 	}
+	
+	public Utilizador obterPorEmail(String email) {
+		return utilizRep.findByEmail(email);
+	}
 }

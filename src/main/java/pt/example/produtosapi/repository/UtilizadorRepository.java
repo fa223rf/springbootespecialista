@@ -8,4 +8,5 @@ import pt.example.produtosapi.model.Utilizador;
 
 public interface UtilizadorRepository extends JpaRepository<Utilizador, UUID> {
 	Utilizador findByLogin(String login);
+	Utilizador findByEmail(String email);
 }
