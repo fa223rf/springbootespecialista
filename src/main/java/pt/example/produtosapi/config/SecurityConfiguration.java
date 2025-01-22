@@ -9,14 +9,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.core.GrantedAuthorityDefaults;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-import pt.example.produtosapi.security.CustomUserDetailsService;
 import pt.example.produtosapi.security.LoginSocialSuccessHandler;
-import pt.example.produtosapi.service.UtilizadorService;
 
 @Configuration
 @EnableWebSecurity
@@ -38,19 +33,9 @@ public class SecurityConfiguration {
 						.successHandler(loginSocial))
 				.build();
 	}
-	
-	@Bean
-	public PasswordEncoder passwordEnconder() {
-		return new BCryptPasswordEncoder(10);
-	}
-	
-//	@Bean
-	public UserDetailsService userDailsService(UtilizadorService service) {
-		return new CustomUserDetailsService(service);
-	}
-	
+
 	@Bean
 	public GrantedAuthorityDefaults grantedDefaults() {
-		return new GrantedAuthorityDefaults("");
+		return new GrantedAuthorityDefaults(""); // retira o prefixo ROLE_
 	}
 }
