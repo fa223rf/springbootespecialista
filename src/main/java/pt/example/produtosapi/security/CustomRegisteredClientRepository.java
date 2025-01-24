@@ -1,5 +1,7 @@
 package pt.example.produtosapi.security;
 
+import java.util.Set;
+
 import org.springframework.security.oauth2.core.AuthorizationGrantType;
 import org.springframework.security.oauth2.core.ClientAuthenticationMethod;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClient;
@@ -40,9 +42,11 @@ public class CustomRegisteredClientRepository implements RegisteredClientReposit
 				.redirectUri(client.getRedirectURI())
 				.scope(client.getScope())
 				.clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
-//				.authorizationGrantTypes(s -> {s.addAll(Set.of(AuthorizationGrantType.AUTHORIZATION_CODE, AuthorizationGrantType.CLIENT_CREDENTIALS))})
-				.authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
-				.authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
+				.authorizationGrantTypes(set -> set.addAll(Set.of(
+						AuthorizationGrantType.AUTHORIZATION_CODE,
+						AuthorizationGrantType.CLIENT_CREDENTIALS, // para client nao faz sentido usar o refresh_token
+						AuthorizationGrantType.REFRESH_TOKEN))) // refresh_token funciona com o authorization code
+				// refresh token serve para renovar o access_token quanto este expira. 
 				.tokenSettings(tokenSettings)
 				.clientSettings(clientSettings)
 				.build();
