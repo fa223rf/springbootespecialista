@@ -1,5 +1,7 @@
 package pt.example.produtosapi.service;
 
+import java.util.UUID;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -22,5 +24,9 @@ public class ClientService {
 	
 	public Client obterPorClientId(String clientId) {
 		return clieRep.findByClientId(clientId);
+	}
+	
+	public Client findById(UUID id) {
+		return clieRep.findById(id).orElse(null);
 	}
 }
