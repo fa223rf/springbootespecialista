@@ -13,7 +13,7 @@ import lombok.RequiredArgsConstructor;
 import pt.example.produtosapi.model.Utilizador;
 
 @RequiredArgsConstructor
-//@Getter
+@Getter
 public class CustomAuthentication implements Authentication {
 
 	private final Utilizador userLogged;
