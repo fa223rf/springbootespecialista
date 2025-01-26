@@ -18,6 +18,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import pt.example.produtosapi.controller.dto.AutorDTO;
@@ -25,6 +29,7 @@ import pt.example.produtosapi.controller.mappers.AutorMapper;
 import pt.example.produtosapi.model.Autor;
 import pt.example.produtosapi.service.AutorService;
 
+@Tag(name = "Autores")
 @RestController
 @RequestMapping("autores")
 @RequiredArgsConstructor
@@ -32,25 +37,28 @@ public class AutorController implements GenericController {
 
 	private final AutorService autorSrv;
 	private final AutorMapper mapper;
-//	private UtilizadorService userLog;
 
 	@PreAuthorize("hasRole('GERENTE')")
 	@PostMapping
-	public ResponseEntity<Void> salvar(@RequestBody @Valid AutorDTO dto /*, Authentication authentication*/) {
+	@Operation(summary = "Gravar", description = "Criar novo autor")
+	@ApiResponses({
+		@ApiResponse(responseCode = "201", description = "Autor criado com sucesso"),
+		@ApiResponse(responseCode = "422", description = "Erro de validação"),
+		@ApiResponse(responseCode = "409", description = "Duplicação: autor já está registado")})
+	public ResponseEntity<Void> salvar(@RequestBody @Valid AutorDTO dto) {
 		Autor autorEntidade = mapper.toEntity(dto);
-//		UserDetails userLogado = (UserDetails) authentication.getPrincipal();
-//		Utilizador utilLogado = userLog.obterPorLogin(userLogado.getUsername());
-//		autorEntidade.setIdUser(utilLogado.getId());
-//		userLogado.getUsername();
 		autorSrv.salvar(autorEntidade);
 
-		// http://localhost:8080/autores/15d7ea9d-36b4-4f99-8b5b-921264f191ce
 		URI location = this.gerarHeaderLocation(autorEntidade.getId());
 		return ResponseEntity.created(location).build();
 	}
 	
 	@PreAuthorize("hasAnyRole('OPERADOR','GERENTE')")
 	@GetMapping("{id}")
+	@Operation(summary = "Obter detalhes", description = "Retorna dos detalhes do autor pelo Id")
+	@ApiResponses({
+		@ApiResponse(responseCode = "200", description = "Autor encontrado"),
+		@ApiResponse(responseCode = "404", description = "Autor não encontrado.")})
 	public ResponseEntity<AutorDTO> obterDetalhes(@PathVariable String id) {
 		UUID uuid = UUID.fromString(id);
 		Optional<Autor> opt = autorSrv.obterDetalhes(uuid);
@@ -63,6 +71,11 @@ public class AutorController implements GenericController {
 	
 	@PreAuthorize("hasRole('GERENTE')")
 	@DeleteMapping("{id}")
+	@Operation(summary = "Apagar", description = "Apaga um autor existente")
+	@ApiResponses({
+		@ApiResponse(responseCode = "204", description = "Autor apagado com sucesso."),
+		@ApiResponse(responseCode = "404", description = "Autor não encontrado."),
+		@ApiResponse(responseCode = "400", description = "Erro, o autor tem livros")})
 	public ResponseEntity<Void> apagar(@PathVariable String id) {
 		UUID uuid = UUID.fromString(id);
 		Optional<Autor> opt = autorSrv.obterDetalhes(uuid);
@@ -74,6 +87,8 @@ public class AutorController implements GenericController {
 
 	@GetMapping
 	@PreAuthorize("hasAnyRole('OPERADOR','GERENTE')")
+	@Operation(summary = "Pesquisa", description = "Efetua pesquisa de autores por paramentros")
+	@ApiResponse(responseCode = "200", description = "Pesquisa com sucesso.")
 	public ResponseEntity<List<AutorDTO>> filtragem(@RequestParam(value = "nome", required = false) String nome,
 			@RequestParam(value = "nacionalidade", required = false) String nacionalidade) {
 		
@@ -86,6 +101,12 @@ public class AutorController implements GenericController {
 	
 	@PreAuthorize("hasRole('GERENTE')")
 	@PutMapping("{id}")
+	@Operation(summary = "Atualizar", description = "Atualiza autor existente")
+	@ApiResponses({
+		@ApiResponse(responseCode = "204", description = "Autor atualizado com sucesso"),
+		@ApiResponse(responseCode = "404", description = "Autor não encontrado"),
+		@ApiResponse(responseCode = "422", description = "Erro de validação"),
+		@ApiResponse(responseCode = "409", description = "Duplicação: autor já está registado")})
 	public ResponseEntity<Void> atualizar(@PathVariable String id, @RequestBody @Valid AutorDTO autor) {
 		UUID uuid = UUID.fromString(id);
 		Optional<Autor> opt = autorSrv.obterDetalhes(uuid);
