@@ -9,12 +9,10 @@ spring:
       enabled: ALWAYS
 
   datasource:
-#    url: jdbc:postgresql://localhost:5432/library
-    url: jdbc:mysql://localhost:3306/pan
-    username: panadmin
-    password: password
+    url: ${DS_URL:jdbc:mysql://localhost:3306/pan}
+    username: ${DS_USER:panadmin}
+    password: ${DS_PWD:password}
     driver-class-name: com.mysql.cj.jdbc.Driver
-#    driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: update
@@ -74,7 +72,7 @@ spring:
       hibernate.format_sql: false
 
   level:
-    root: warn
+    root: error
     pt:
       example:
         produtosapi: info
@@ -84,6 +82,4 @@ spring:
 spring:
   config:
     activate:
-      on-profile: qua
-  application:
-    name: Library Api qua
+      on-profile: qua, qua2,qua3
