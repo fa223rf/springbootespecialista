@@ -10,18 +10,21 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import lombok.extern.slf4j.Slf4j;
 import pt.example.produtosapi.controller.dto.ErroCampo;
 import pt.example.produtosapi.controller.dto.ErroResposta;
 import pt.example.produtosapi.exceptions.CampoInvalidoException;
 import pt.example.produtosapi.exceptions.OperacaoNaoPermitidaException;
 import pt.example.produtosapi.exceptions.RegistoDuplicadoException;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	@ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
 	public ErroResposta handleMethodArgumentNotValidation(MethodArgumentNotValidException e) {
+		log.error("Erro de validação: {}", e.getMessage());
 		List<ErroCampo> listaErros = e.getFieldErrors().stream()
 				.map(fe -> new ErroCampo(fe.getField(), fe.getDefaultMessage()))
 				.collect(Collectors.toList());
@@ -57,6 +60,7 @@ public class GlobalExceptionHandler {
 	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
 	public ErroResposta hangleErrosNaoTratados(RuntimeException e) {
 		System.out.println(e.getMessage());
+		log.error("Ocorreu erro inesperado.", e);
 		return new ErroResposta(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Ocorreu um erro inesperado!");
 	}
 }
