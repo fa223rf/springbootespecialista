@@ -1,8 +1,9 @@
 spring:
   application:
     name: Library Api
-  profiles:
-    active: prod
+#  profiles:
+#    active: prod
+#SPRING_PROFILES_ACTIVE=prod (variavel ambiente utilizada para ativar perfil)
   output:
     ansi:
       enabled: ALWAYS
@@ -51,6 +52,38 @@ management:
       exposure:
         include: '*' # * -> todos endpoints; beans,logfile -> especificar 2 endpoints
 
-#spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
-#spring.jpa.properties.hibernate.show_sql=true
-#spring.jpa.properties.hibernate.format_sql=true
+
+# producao
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  application:
+    name: Library Api prod
+  output:
+    ansi:
+      enabled: NEVER
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate.format_sql: false
+
+  level:
+    root: warn
+    pt:
+      example:
+        produtosapi: info
+
+#outro perfil
+---
+spring:
+  config:
+    activate:
+      on-profile: qua
+  application:
+    name: Library Api qua
