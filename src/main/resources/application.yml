@@ -1,6 +1,8 @@
 spring:
   application:
     name: Library Api
+  profiles:
+    active: prod
   output:
     ansi:
       enabled: ALWAYS
@@ -30,15 +32,13 @@ springdoc:
   override-with-generic-response: false
 
 logging:
-  pattern:
-    console: '%clr(%d{dd-MM-yyyy HH:mm:ss}){faint} %clr(%5p) %clr([%t]){faint} %clr(%-40.40logger){cyan} %clr(:){yellow} %m%n'
   file:
     name: app.log
   level:
     root: warn
     org:
       springframework:
-        security: debug
+        security: info
     pt:
       example:
         produtosapi: debug
