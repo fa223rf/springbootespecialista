@@ -43,6 +43,14 @@ logging:
       example:
         produtosapi: debug
 
+management:
+  server:
+    port: 9090
+  endpoints:
+    web:
+      exposure:
+        include: '*' # * -> todos endpoints; beans,logfile -> especificar 2 endpoints
+
 #spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 #spring.jpa.properties.hibernate.show_sql=true
 #spring.jpa.properties.hibernate.format_sql=true
