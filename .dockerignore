@@ -1,0 +1,7 @@
+target/
+HELP.md
+mvnw*
+comandos*
+app.log
+.mvn/
+.gitignore

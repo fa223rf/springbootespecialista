@@ -1,7 +1,10 @@
 docker --version
+
+#listar processos activos
 docker ps
-#instalar a imagem do postgres versao 16.3:
-docker run --name librarydb -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres -e POSTGRES_DB library postgres:16.3
+
+#instalar imagem e criar instancia do postgres versao 16.3:
+docker run --name librarydb -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres -e POSTGRES_DB=library postgres:16.3
 
 #depois da instalaçao da imagem, verificar em outra consola:
 docker ps
@@ -17,7 +20,10 @@ docker run --name pgadmin4 -p 15432:80 -e PGADMIN_DEFAULT_EMAIL=admin@admin,com 
 docker stop librarydb
 docker stop pgadmin4
 
-# listar os containers incluindo no estado parado
+# iniciar container
+docker start librarydb
+
+# listar containers activos e inactivos
 docker ps -a
 
 #remover os containers
@@ -26,6 +32,7 @@ docker container rm pgadmin4
 
 #criar network com o nome library-network, para ligar os 2 containers
 docker network create library-network
+docker network ls # listar networks
  
 #Iniciar novamente os 2 containers com o camando docker run adicionando o parametro --network library-network
 
@@ -42,3 +49,6 @@ netstat -aof | findstr 5432
 #iniciar os container em background: adicionar a flag -d ao comando docker run
 
 #documentacao hub.docker.com
+
+#criar imagem a partir do dockerfile
+docker build --tag cursodocker/aplicacao .
