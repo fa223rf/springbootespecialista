@@ -2,46 +2,53 @@ package pt.example.produtosapi.repository;
 
 import java.util.List;
 
+import javax.persistence.EntityManager;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import pt.example.produtosapi.model.Cliente;
 
 @Repository
 public class Clientes {
 	
-	private static final String INSERT = "insert into cliente(nome) values(?)";
-	private static final String SELECT_ALL = "select * from cliente";
-	private static final String UPDATE = "update cliente set nome = ? where id = ?";
-	private static final String DELETE = "delete from cliente where id = ?";
 	@Autowired
-	private JdbcTemplate jdbcTemplate;
+	private EntityManager entityManager;
 	
+	@Transactional
 	public Cliente salvar(Cliente c) {
-		jdbcTemplate.update(INSERT, c.getNome());
+		entityManager.persist(c);
 		return c;
 	}
 	
+	@Transactional(readOnly = true)
 	public List<Cliente> obterTodos() {
-		return jdbcTemplate.query(SELECT_ALL, getRowMapper());
+		return entityManager.createQuery("from Cliente", Cliente.class).getResultList();
 	}
-	
+
+	@Transactional
 	public Cliente actualizar(Cliente c) {
-		jdbcTemplate.update(UPDATE, c.getNome(), c.getId());
-		return c;
+		return entityManager.merge(c);
 	}
 	
+	@Transactional
 	public void apagar(Cliente c) {
-		jdbcTemplate.update(DELETE, c.getId());
+		if (! entityManager.contains(c))
+			c = entityManager.merge(c);
+		entityManager.remove(c);
 	}
 	
+	@Transactional
+	public void apagar(Integer id) {
+		Cliente c = entityManager.find(Cliente.class, id);
+		apagar(c);
+	}
+
+	@Transactional(readOnly = true)
 	public List<Cliente> pequisaPeloNome(String nome) {
-		return jdbcTemplate.query(SELECT_ALL.concat(" where nome like ?"), getRowMapper(), "%"+nome+"%");
+		String jpql = "select c from Cliente c where nome like :nome";
+		return entityManager.createQuery(jpql, Cliente.class).setParameter("nome", "%"+nome+"%").getResultList();
 	}
-	
-	private RowMapper<Cliente> getRowMapper() {
-		return (rs, rowNum) -> new Cliente(rs.getInt("id"), rs.getString("nome"));
-	}
+
 }
