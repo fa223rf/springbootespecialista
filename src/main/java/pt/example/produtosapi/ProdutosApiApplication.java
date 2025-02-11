@@ -15,10 +15,11 @@ public class ProdutosApiApplication {
 	@Bean
 	public CommandLineRunner init(@Autowired Clientes cl) {
 		return args -> {
-			cl.salvar(new Cliente("Francisco F"));
-			cl.salvar(new Cliente("Ines Santos"));
-			cl.obterTodos().forEach(cl::apagar);
-			cl.pequisaPeloNome("cisco").forEach(System.out::println);
+			cl.save(new Cliente("Francisco F"));
+			cl.save(new Cliente("Ines Santos"));
+			boolean s = cl.existsByNome("Francisco");
+			System.out.println(s);
+			cl.findByNomeLike("cisco").forEach(System.out::println);
 		};
 	}
 

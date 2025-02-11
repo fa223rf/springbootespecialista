@@ -2,53 +2,17 @@ package pt.example.produtosapi.repository;
 
 import java.util.List;
 
-import javax.persistence.EntityManager;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import pt.example.produtosapi.model.Cliente;
 
-@Repository
-public class Clientes {
-	
-	@Autowired
-	private EntityManager entityManager;
-	
-	@Transactional
-	public Cliente salvar(Cliente c) {
-		entityManager.persist(c);
-		return c;
-	}
-	
-	@Transactional(readOnly = true)
-	public List<Cliente> obterTodos() {
-		return entityManager.createQuery("from Cliente", Cliente.class).getResultList();
-	}
+public interface Clientes extends JpaRepository<Cliente, Integer> {
+	List<Cliente> findByNomeLike(String nome);
 
-	@Transactional
-	public Cliente actualizar(Cliente c) {
-		return entityManager.merge(c);
-	}
+	@Query("select c from Cliente c where c.nome like :nome")
+	List<Cliente> encontrarPeloNome(@Param("nome") String nome);
 	
-	@Transactional
-	public void apagar(Cliente c) {
-		if (! entityManager.contains(c))
-			c = entityManager.merge(c);
-		entityManager.remove(c);
-	}
-	
-	@Transactional
-	public void apagar(Integer id) {
-		Cliente c = entityManager.find(Cliente.class, id);
-		apagar(c);
-	}
-
-	@Transactional(readOnly = true)
-	public List<Cliente> pequisaPeloNome(String nome) {
-		String jpql = "select c from Cliente c where nome like :nome";
-		return entityManager.createQuery(jpql, Cliente.class).setParameter("nome", "%"+nome+"%").getResultList();
-	}
-
+	boolean existsByNome(String nome);
 }
