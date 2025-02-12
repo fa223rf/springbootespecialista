@@ -1,10 +1,13 @@
 package pt.example.produtosapi.model;
 
+import java.util.Set;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
 @Entity
@@ -16,16 +19,18 @@ public class Cliente {
 	@Column(name = "nome", length = 100)
 	private String nome;
 	
-	public Cliente() {}
+	@OneToMany(mappedBy = "cliente")
+	private Set<Pedido> pedidos;
 	
+	public Cliente() {}
 	
 	public Cliente(String nome) {
 		this.nome = nome;
 	}
 
 	public Cliente(Integer id, String nome) {
+		this(nome);
 		this.id = id;
-		this.nome = nome;
 	}
 
 	public Integer getId() {
@@ -42,6 +47,14 @@ public class Cliente {
 
 	public void setNome(String nome) {
 		this.nome = nome;
+	}
+
+	public Set<Pedido> getPedidos() {
+		return pedidos;
+	}
+
+	public void setPedidos(Set<Pedido> pedidos) {
+		this.pedidos = pedidos;
 	}
 
 	@Override
