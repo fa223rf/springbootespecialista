@@ -2,6 +2,8 @@ package pt.example.produtosapi.controller;
 
 import java.util.List;
 
+import javax.validation.Valid;
+
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.data.domain.ExampleMatcher.StringMatcher;
@@ -31,13 +33,13 @@ public class ClientesController {
 
 	@GetMapping("{id}") //por defeito http 200 se sucesso
 	public Cliente obterCliente(@PathVariable Integer id) {
-		return clientes.findById(id)
+		return clientes.findById(id) 
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
 	}
 	
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public Cliente gravar(@RequestBody Cliente cliente) {
+	public Cliente gravar(@RequestBody @Valid Cliente cliente) {
 		return clientes.save(cliente);
 	}
 	
@@ -50,7 +52,7 @@ public class ClientesController {
 	
 	@PutMapping("{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void atualizar(@PathVariable Integer id, @RequestBody Cliente cliente) {
+	public void atualizar(@PathVariable Integer id, @RequestBody @Valid Cliente cliente) {
 		Cliente clienteEncontrado = clientes.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
 		cliente.setId(clienteEncontrado.getId());
 		clientes.save(cliente);

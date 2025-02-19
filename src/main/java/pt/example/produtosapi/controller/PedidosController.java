@@ -1,5 +1,7 @@
 package pt.example.produtosapi.controller;
 
+import javax.validation.Valid;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,7 +27,7 @@ public class PedidosController {
 	
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public Integer gravar(@RequestBody PedidoDTO pedidoDto) {
+	public Integer gravar(@RequestBody @Valid PedidoDTO pedidoDto) {
 		Pedido p = servicePedidos.save(pedidoDto);
 		return p.getId();
 	}

@@ -2,6 +2,8 @@ package pt.example.produtosapi.controller;
 
 import java.util.List;
 
+import javax.validation.Valid;
+
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.data.domain.ExampleMatcher.StringMatcher;
@@ -31,13 +33,13 @@ public class ProdutosController {
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public Produto gravar(@RequestBody Produto produto) {
+	public Produto gravar(@RequestBody @Valid Produto produto) {
 		return produtos.save(produto);
 	}
 
 	@PutMapping("{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void atualizar(@PathVariable Integer id, @RequestBody Produto produto) {
+	public void atualizar(@PathVariable Integer id, @RequestBody @Valid Produto produto) {
 		Produto pEncon = produtos.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Produto não encontrado"));
 		produto.setId(pEncon.getId());
 		produtos.save(produto);

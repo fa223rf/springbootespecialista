@@ -8,6 +8,8 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "produto")
@@ -16,8 +18,10 @@ public class Produto {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer id;
 	@Column(length = 100)
+	@NotEmpty(message = "Campo descrição é obrigatório")
 	private String descricao;
 	@Column(name = "preco_unitario", scale = 2, precision = 20)
+	@NotNull(message = "Campo preço é obrigatório")
 	private BigDecimal preco;
 	
 	public Integer getId() {

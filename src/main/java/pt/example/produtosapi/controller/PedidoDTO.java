@@ -3,9 +3,15 @@ package pt.example.produtosapi.controller;
 import java.math.BigDecimal;
 import java.util.List;
 
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+
 public class PedidoDTO {
+	@NotNull(message = "Informe o código do cliente.")
 	private Integer cliente;
+	@NotNull(message = "O total do pedido é obrigatório.")
 	private BigDecimal total;
+	@NotEmpty(message = "O pedido deve ter pelo menos 1 item.")
 	private List<ItemPedidoDTO> items;
 	
 	public PedidoDTO(Integer cliente, BigDecimal total, List<ItemPedidoDTO> items) {
