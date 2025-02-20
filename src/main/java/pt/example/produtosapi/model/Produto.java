@@ -18,10 +18,10 @@ public class Produto {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer id;
 	@Column(length = 100)
-	@NotEmpty(message = "Campo descrição é obrigatório")
+	@NotEmpty(message = "{campo.descricao-produto.obrigatorio}")
 	private String descricao;
 	@Column(name = "preco_unitario", scale = 2, precision = 20)
-	@NotNull(message = "Campo preço é obrigatório")
+	@NotNull(message = "{campo.preco-produto.obrigatorio}")
 	private BigDecimal preco;
 	
 	public Integer getId() {

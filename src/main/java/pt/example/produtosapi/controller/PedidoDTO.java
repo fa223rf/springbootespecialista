@@ -8,11 +8,11 @@ import javax.validation.constraints.NotNull;
 import pt.example.produtosapi.validation.NotEmptyList;
 
 public class PedidoDTO {
-	@NotNull(message = "Informe o código do cliente.")
+	@NotNull(message = "{campo.codigo-cliente.obrigatorio}")
 	private Integer cliente;
-	@NotNull(message = "O total do pedido é obrigatório.")
+	@NotNull(message = "{campo.total-pedido.obrigatorio}")
 	private BigDecimal total;
-	@NotEmptyList(message = "O pedido deve ter pelo menos 1 item.")
+	@NotEmptyList(message = "{campo.itens-pedido.obrigatorio}")
 	private List<ItemPedidoDTO> items;
 	
 	public PedidoDTO(Integer cliente, BigDecimal total, List<ItemPedidoDTO> items) {

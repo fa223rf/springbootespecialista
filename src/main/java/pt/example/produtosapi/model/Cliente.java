@@ -20,7 +20,7 @@ public class Cliente {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer id;
 	@Column(name = "nome", length = 100)
-	@NotEmpty(message = "Campo nome é obrigatório")
+	@NotEmpty(message = "{campo.nome-cliente.obrigatorio}")
 	private String nome;
 	
 	@JsonIgnore
