@@ -22,15 +22,18 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 			.passwordEncoder(passwordEncoder())
 			.withUser("fulano")
 			.password(passwordEncoder().encode("123"))
-			.roles("USER");
+			.roles("USER", "ADMIN");
 	}
 
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
 		http.csrf().disable()
-			.authorizeHttpRequests().antMatchers("/clientes/**").authenticated()
+			.authorizeHttpRequests()
+				.antMatchers("/clientes/**").hasAnyRole("USER", "ADMIN")
+				.antMatchers("/pedidos/**").hasAnyRole("USER", "ADMIN")
+				.antMatchers("/produtos/**").hasRole("ADMIN")
 			.and()
-			.formLogin();
+			.httpBasic();
 	}
 
 }
