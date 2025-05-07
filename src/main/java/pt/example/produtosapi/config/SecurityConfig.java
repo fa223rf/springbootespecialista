@@ -18,7 +18,6 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 	
 	@Override
 	protected void configure(AuthenticationManagerBuilder auth) throws Exception {
-//		super.configure(auth);
 		auth.inMemoryAuthentication()
 			.passwordEncoder(passwordEncoder())
 			.withUser("fulano")
@@ -28,8 +27,10 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
-		// TODO Auto-generated method stub
-		super.configure(http);
+		http.csrf().disable()
+			.authorizeHttpRequests().antMatchers("/clientes/**").authenticated()
+			.and()
+			.formLogin();
 	}
 
 }
