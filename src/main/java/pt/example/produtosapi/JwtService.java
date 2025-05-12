@@ -12,6 +12,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.stereotype.Service;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
@@ -28,12 +29,31 @@ public class JwtService {
 	public String gerarToken(Usuario user) {
 		LocalDateTime dataHoraExpiracao = LocalDateTime.now().plusMinutes(expiracao);
 		Date data = Date.from(dataHoraExpiracao.atZone(ZoneId.systemDefault()).toInstant());
-		SecretKey key = Keys.hmacShaKeyFor(chaveAssinatura.getBytes(StandardCharsets.UTF_8));
 		return Jwts.builder()
 				.subject(user.getLogin())
 				.expiration(data)
-				.signWith(key)
+				.signWith(getSecretKey())
 				.compact();
+	}
+	
+	private SecretKey getSecretKey() {
+		return Keys.hmacShaKeyFor(chaveAssinatura.getBytes(StandardCharsets.UTF_8));
+	}
+	
+	private Claims obterClaims(String token) {
+		return Jwts.parser().verifyWith(getSecretKey())
+				.build().parseSignedClaims(token).getPayload();
+	}
+	
+	public boolean tokenValido(String token) {
+		Claims claims = obterClaims(token);
+		Date expircacao = claims.getExpiration();
+		LocalDateTime datetime = expircacao.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+		return LocalDateTime.now().isBefore(datetime);
+	}
+	
+	public String obterLogin(String token) {
+		return obterClaims(token).getSubject();
 	}
 	
 	public static void main(String[] args) {
@@ -43,5 +63,7 @@ public class JwtService {
 		u.setLogin("Fulano");
 		String token = serv.gerarToken(u);
 		System.out.println(token);
+		System.out.println("Token válido? " + serv.tokenValido(token) );
+		System.out.println("User: " + serv.obterLogin(token));
 	}
 }
