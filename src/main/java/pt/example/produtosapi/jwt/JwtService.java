@@ -1,4 +1,4 @@
-package pt.example.produtosapi;
+package pt.example.produtosapi.jwt;
 
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
@@ -16,6 +16,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import pt.example.produtosapi.ProdutosApiApplication;
 import pt.example.produtosapi.repository.Usuario;
 
 @Service
