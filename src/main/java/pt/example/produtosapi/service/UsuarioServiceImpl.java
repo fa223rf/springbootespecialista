@@ -25,5 +25,10 @@ public class UsuarioServiceImpl implements UserDetailsService {
 				.roles(roles)
 				.build();
 	}
+	
+//	public UserDetails autenticar(Usuario usu) {
+//		UserDetails user = loadUserByUsername(usu.getLogin());
+//		if ()
+//	}
 
 }

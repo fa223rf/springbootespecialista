@@ -13,6 +13,7 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.stereotype.Service;
 
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
@@ -43,14 +44,18 @@ public class JwtService {
 	
 	private Claims obterClaims(String token) {
 		return Jwts.parser().verifyWith(getSecretKey())
-				.build().parseSignedClaims(token).getPayload();
+			.build().parseSignedClaims(token).getPayload();
 	}
 	
 	public boolean tokenValido(String token) {
-		Claims claims = obterClaims(token);
-		Date expircacao = claims.getExpiration();
-		LocalDateTime datetime = expircacao.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
-		return LocalDateTime.now().isBefore(datetime);
+		try {
+			Claims claims = obterClaims(token);
+			Date expircacao = claims.getExpiration();
+			LocalDateTime datetime = expircacao.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+			return LocalDateTime.now().isBefore(datetime);
+		} catch (ExpiredJwtException e) {
+			return false;
+		}
 	}
 	
 	public String obterLogin(String token) {
