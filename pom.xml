@@ -13,11 +13,34 @@
 	<version>0.0.1</version>
 	<name>Clientes Api</name>
 	<description>API de clientes</description>
-	<packaging>war</packaging>
+	<packaging>${project.package}</packaging>
 
 	<properties>
 		<java.version>11</java.version>
 	</properties>
+	
+	<profiles>
+		<profile>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
+			<id>dev</id>
+			<properties>
+				<project.package>jar</project.package>
+				<tomcat.scope>compile</tomcat.scope>
+			</properties>
+		</profile>
+		
+		<profile>
+			<id>prod</id>
+			<properties>
+				<project.package>war</project.package>
+				<tomcat.scope>provided</tomcat.scope>
+			</properties>
+		</profile>
+		
+	</profiles>
+	
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -26,7 +49,7 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-tomcat</artifactId>
-			<scope>provided</scope>
+			<scope>${tomcat.scope}</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
