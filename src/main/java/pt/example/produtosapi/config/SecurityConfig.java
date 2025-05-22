@@ -63,7 +63,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 	public void configure(WebSecurity web) throws Exception {
 		web.ignoring().antMatchers("/v2/api-docs",
 				"/configuration/ui",
-				"/swagger-resouces/**",
+				"/swagger-resources/**",
 				"/configuration/security",
 				"/swagger-ui.html",
 				"/webjars/**");
