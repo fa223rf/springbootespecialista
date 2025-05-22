@@ -19,11 +19,17 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import pt.example.produtosapi.model.Cliente;
 import pt.example.produtosapi.repository.Clientes;
 
 @RestController
 @RequestMapping("/clientes")
+@Api("Api clientes")
 public class ClientesController {
 	private final Clientes clientes;
 
@@ -32,7 +38,12 @@ public class ClientesController {
 	}
 
 	@GetMapping("{id}") //por defeito http 200 se sucesso
-	public Cliente obterCliente(@PathVariable Integer id) {
+	@ApiOperation("Obter detalhes de um cliente")
+	@ApiResponses({
+		@ApiResponse(code = 200, message = "Cliente encontrado"),
+		@ApiResponse(code = 400, message = "Cliente não encontrado")
+	})
+	public Cliente obterCliente(@PathVariable @ApiParam("id do cliente") Integer id) {
 		return clientes.findById(id) 
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
 	}
