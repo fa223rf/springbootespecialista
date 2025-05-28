@@ -22,7 +22,7 @@ public class Cliente {
 	@Column(name = "nome", length = 100)
 	@NotEmpty(message = "{campo.nome-cliente.obrigatorio}")
 	private String nome;
-	
+
 	@JsonIgnore
 	@OneToMany(mappedBy = "cliente")
 	private Set<Pedido> pedidos;
