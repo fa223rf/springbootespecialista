@@ -17,4 +17,9 @@ public class FooController {
 	public ResponseEntity<String> privado(Authentication auth) {
 		return ResponseEntity.ok("privado, user: " + auth.getName());
 	}
+
+	@GetMapping("/admin")
+	public ResponseEntity<String> pagAdmin() {
+		return ResponseEntity.ok("página admin");
+	}
 }

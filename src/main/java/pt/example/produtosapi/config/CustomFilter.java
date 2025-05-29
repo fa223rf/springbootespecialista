@@ -24,7 +24,7 @@ public class CustomFilter extends OncePerRequestFilter {
 		
 		String secretHeader = request.getHeader("x-secret");
 		if (secretHeader != null && "segredo".equals(secretHeader)) {
-			Authentication auth = new UsernamePasswordAuthenticationToken("Muito secreto", null, List.of(new SimpleGrantedAuthority("ADMIN")));
+			Authentication auth = new UsernamePasswordAuthenticationToken("Muito secreto", null, List.of(new SimpleGrantedAuthority("USER")));
 			SecurityContextHolder.getContext().setAuthentication(auth);
 		}
 		filterChain.doFilter(request, response);
