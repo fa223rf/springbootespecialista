@@ -3,11 +3,11 @@ package pt.example.produtosapi.config;
 import java.util.List;
 
 import org.springframework.security.authentication.AuthenticationProvider;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Component;
+
+import pt.example.produtosapi.model.IdentificacaoUser;
 
 @Component
 public class SenhaMasterAuthenticatonProvider implements AuthenticationProvider {
@@ -18,7 +18,7 @@ public class SenhaMasterAuthenticatonProvider implements AuthenticationProvider 
 	@Override
 	public Authentication authenticate(Authentication authentication) throws AuthenticationException {
 		if (login.equals(authentication.getName()) && senha.equals(authentication.getCredentials()))
-			return new UsernamePasswordAuthenticationToken("Sou master", null, List.of(new SimpleGrantedAuthority("ADMIN")));
+			return new CustomAuthentication(new IdentificacaoUser("Master", login, "Sou master", List.of("ADMIN")));
 		return null;
 	}
 
