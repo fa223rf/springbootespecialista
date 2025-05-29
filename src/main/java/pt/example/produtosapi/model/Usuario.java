@@ -1,9 +1,12 @@
 package pt.example.produtosapi.model;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Transient;
 
 @Entity
 public class Usuario {
@@ -13,6 +16,8 @@ public class Usuario {
 	private String login;
 	private String senha;
 	private String nome;
+	@Transient
+	private List<String> permissoes;
 	public String getId() {
 		return id;
 	}
@@ -36,6 +41,12 @@ public class Usuario {
 	}
 	public void setNome(String nome) {
 		this.nome = nome;
+	}
+	public List<String> getPermissoes() {
+		return permissoes;
+	}
+	public void setPermissoes(List<String> permissoes) {
+		this.permissoes = permissoes;
 	}
 	
 }

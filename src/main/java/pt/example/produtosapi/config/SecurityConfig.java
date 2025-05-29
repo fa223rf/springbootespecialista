@@ -25,6 +25,7 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http,
 			SenhaMasterAuthenticatonProvider masterAuth,
+			CustomAuthenticationProvider customAuth,
 			CustomFilter filter) throws Exception {
 		return http
 		.csrf(AbstractHttpConfigurer::disable)
@@ -35,6 +36,7 @@ public class SecurityConfig {
 		.httpBasic(Customizer.withDefaults())
 		.formLogin(Customizer.withDefaults())
 		.authenticationProvider(masterAuth)
+		.authenticationProvider(customAuth)
 		.addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class)
 		.build();
 	}

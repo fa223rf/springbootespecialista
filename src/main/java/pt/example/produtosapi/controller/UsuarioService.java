@@ -44,4 +44,12 @@ public class UsuarioService {
 		userGrpRep.saveAll(usersGrupo);
 		return usuario;
 	}
+	
+	public Usuario obterUsuarioComPermissoes(String login) {
+		Usuario user = userRep.findByLogin(login).orElse(null);
+		if (user != null) {
+			user.setPermissoes(userGrpRep.findPermissoesByUsuario(user));
+		}
+		return user;
+	}
 }
